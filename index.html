@@ -1,61 +1,210 @@
-<!doctype html>
-<html lang="en" data-resolution="landscape">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1920, height=1080" />
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-    <style>
-      /* Placeholders: replace all three with the film's own palette and display face. */
-      :root {
-        --ground: #000;
-        --ink: #ffffff;
-        --font-display: sans-serif;
-      }
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        margin: 0;
-        width: 1920px;
-        height: 1080px;
-        overflow: hidden;
-        background: var(--ground);
-      }
-      #root {
-        width: 100%;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--font-display);
-      }
-      #title {
-        color: var(--ink);
-        font-size: 72px;
-        font-weight: 600;
-        letter-spacing: -0.03em;
-      }
-    </style>
-  </head>
-  <body>
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="10"
-      data-width="1920"
-      data-height="1080"
-    >
-      <h1 id="title" class="clip" data-start="0" data-duration="10" data-track-index="0">Title</h1>
-    </div>
-    <script>
-      const tl = gsap.timeline({ paused: true });
-      // Example: tl.fromTo("#title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0);
-      window.__timelines["main"] = tl;
-      tl.seek(0);
-    </script>
-  </body>
-</html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>What If Earth's Gravity Suddenly Disappeared?</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000;font-family:Arial,Helvetica,sans-serif}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden}
+.clip{position:absolute;inset:0;overflow:hidden}
+.cam{position:absolute;inset:0;transform-origin:50% 55%}
+.abs{position:absolute}
+/* bedroom (perspective room) */
+.wall{position:absolute;left:0;top:0;width:1920px;height:660px;background:linear-gradient(#6d86c9,#4a5fa6)}
+.floor{position:absolute;left:0;top:660px;width:1920px;height:420px;background:linear-gradient(#b9895a,#7a5231)}
+.skirt{position:absolute;left:0;top:640px;width:1920px;height:28px;background:#e8e2d4;box-shadow:0 8px 14px rgba(0,0,0,.35)}
+.win{position:absolute;left:1330px;top:110px;width:330px;height:300px;background:linear-gradient(#0b1840,#1b3a7a);border:14px solid #e8e2d4;box-shadow:inset 0 0 40px #000,0 12px 30px rgba(0,0,0,.4)}
+.bed{position:absolute;left:120px;top:470px;width:560px;height:230px;background:#c0392b;border:6px solid #111;border-radius:18px;box-shadow:0 40px 40px -10px rgba(0,0,0,.5)}
+.bed:before{content:"";position:absolute;left:12px;top:-60px;width:170px;height:70px;background:#f6f1e6;border:6px solid #111;border-radius:30px}
+.shelf{position:absolute;left:760px;top:300px;width:380px;height:16px;background:#5b3a1e;border:4px solid #111;box-shadow:0 14px 16px rgba(0,0,0,.4)}
+.lamp{position:absolute;left:1000px;top:210px;width:90px;height:90px;background:#ffd54f;border:6px solid #111;border-radius:50% 50% 12px 12px;box-shadow:0 0 90px #ffe082}
+.rug{position:absolute;left:520px;top:820px;width:900px;height:200px;background:#2e7d6b;border:6px solid #111;border-radius:50%;opacity:.9;transform:perspective(600px) rotateX(55deg)}
+.ctable{position:absolute;left:1480px;top:520px;width:300px;height:30px;background:#5b3a1e;border:5px solid #111}
+.ctable:after{content:"";position:absolute;left:30px;top:30px;width:20px;height:150px;background:#3b2412;box-shadow:220px 0 #3b2412}
+.sh{position:absolute;background:rgba(0,0,0,.35);border-radius:50%;filter:blur(8px)}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.55))}
+/* space */
+.space{position:absolute;inset:0;background:radial-gradient(ellipse at 40% 40%,#14285a,#050a1f 60%,#010208)}
+.star{position:absolute;background:#fff;border-radius:50%}
+.earthb{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7fd4ff,#1769b5 45%,#07224f 78%)}
+.land{position:absolute;background:#4fa56a;border-radius:40% 60% 50% 50%}
+.atmo{position:absolute;border-radius:50%;box-shadow:0 0 80px 30px rgba(110,190,255,.55),inset 0 0 60px rgba(120,200,255,.5)}
+.dot{position:absolute;border-radius:50%}
+/* ocean */
+.sky{position:absolute;left:0;top:0;width:1920px;height:560px;background:linear-gradient(#ffb36b,#ff7a59 40%,#5a4a9a)}
+.sun{position:absolute;left:1380px;top:250px;width:160px;height:160px;border-radius:50%;background:#fff3b0;box-shadow:0 0 140px 60px rgba(255,200,120,.7)}
+.sea{position:absolute;left:0;top:560px;width:1920px;height:520px;background:linear-gradient(#1a8bbf,#06294f)}
+.wave{position:absolute;left:-200px;width:2400px;height:120px;border-radius:50%;background:rgba(150,230,255,.28)}
+/* lab / ship */
+.labwall{position:absolute;left:0;top:0;width:1920px;height:680px;background:linear-gradient(#cfd8e6,#9fb0c8)}
+.labfloor{position:absolute;left:0;top:680px;width:1920px;height:400px;background:linear-gradient(#56637a,#2a3446)}
+.panel{position:absolute;background:#0d1830;border:8px solid #111;border-radius:14px;box-shadow:0 0 40px rgba(80,200,255,.6),inset 0 0 40px rgba(80,200,255,.25)}
+.holo{position:absolute;border-radius:50%;border:4px solid rgba(110,220,255,.9);box-shadow:0 0 40px rgba(110,220,255,.8),inset 0 0 40px rgba(110,220,255,.5);background:radial-gradient(circle at 35% 30%,rgba(120,220,255,.55),rgba(20,90,170,.35))}
+.shipwall{position:absolute;inset:0;background:linear-gradient(#3a4358,#1c2232)}
+.portal{position:absolute;left:560px;top:90px;width:800px;height:560px;border:26px solid #8b95aa;border-radius:60px;overflow:hidden;box-shadow:inset 0 0 80px #000,0 20px 50px rgba(0,0,0,.6)}
+.txt{position:absolute;color:#fff;font-weight:900;text-shadow:0 5px 0 #111,0 0 24px #000;letter-spacing:2px}
+.warn{color:#ff4d4d;text-shadow:0 0 18px #f00}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:50}
+.sub{position:absolute;left:0;bottom:46px;width:1920px;text-align:center;z-index:40;font-size:44px;font-weight:900;color:#fff;padding:0 200px;text-shadow:0 4px 0 #000,0 0 14px #000}
+.chr{position:absolute;width:200px;height:340px;overflow:visible}
+.chr svg{overflow:visible}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="1920" data-height="1080">
+
+<!-- Narration slot: add <audio id="vo" src="assets/audio/voiceover.mp3" data-start="0" data-duration="60" data-track-index="3" data-volume="1"></audio> when the voice-over exists -->
+<audio id="music" src="assets/audio/music.mp3" data-start="0" data-duration="60" data-track-index="1" data-volume="0.18"></audio>
+<audio id="sfx" src="assets/audio/sfx.mp3" data-start="0" data-duration="60" data-track-index="2" data-volume="0.7"></audio>
+
+<div id="s1" class="clip" data-start="0" data-duration="5" data-track-index="0"><div class="cam" id="c1"></div></div>
+<div id="s2" class="clip" data-start="5" data-duration="8" data-track-index="0"><div class="cam" id="c2"></div></div>
+<div id="s3" class="clip" data-start="13" data-duration="9" data-track-index="0"><div class="cam" id="c3"></div></div>
+<div id="s4" class="clip" data-start="22" data-duration="10" data-track-index="0"><div class="cam" id="c4"></div></div>
+<div id="s5" class="clip" data-start="32" data-duration="12" data-track-index="0"><div class="cam" id="c5"></div></div>
+<div id="s6" class="clip" data-start="44" data-duration="10" data-track-index="0"><div class="cam" id="c6"></div></div>
+<div id="s7" class="clip" data-start="54" data-duration="6" data-track-index="0"><div class="cam" id="c7"></div></div>
+<div class="flash" id="flash"></div>
+<div class="sub" id="sub"></div>
+</div>
+
+<script>
+/* ---------- deterministic helpers ---------- */
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=rng(1234);
+const $=id=>document.getElementById(id);
+const add=(p,html)=>{p.insertAdjacentHTML("beforeend",html)};
+
+/* ---------- character library (original; round white head, thick outline) ---------- */
+const EXPR={
+neutral:'<circle cx="75" cy="82" r="6"/><circle cx="125" cy="82" r="6"/><path d="M68 66h14M118 66h14" stroke-width="5"/><path d="M85 118h30" stroke-width="5" fill="none"/>',
+happy:'<circle cx="75" cy="82" r="6"/><circle cx="125" cy="82" r="6"/><path d="M66 62q9-8 18 0M116 62q9-8 18 0" stroke-width="5" fill="none"/><path d="M78 110q22 24 44 0" stroke-width="5" fill="none"/>',
+grin:'<circle cx="75" cy="80" r="6"/><circle cx="125" cy="80" r="6"/><path d="M66 62h16M118 62h16" stroke-width="5"/><path d="M70 106q30 40 60 0z" fill="#fff" stroke-width="5"/><path d="M80 112h40" stroke-width="3"/>',
+eyeroll:'<ellipse cx="75" cy="78" rx="9" ry="12" fill="#fff" stroke-width="3"/><ellipse cx="125" cy="78" rx="9" ry="12" fill="#fff" stroke-width="3"/><circle cx="77" cy="70" r="4"/><circle cx="127" cy="70" r="4"/><path d="M62 58h22M116 58h22" stroke-width="5"/><path d="M85 118h30" stroke-width="5"/>',
+shocked:'<ellipse cx="72" cy="80" rx="11" ry="15" fill="#fff" stroke-width="4"/><ellipse cx="128" cy="80" rx="11" ry="15" fill="#fff" stroke-width="4"/><circle cx="72" cy="80" r="4"/><circle cx="128" cy="80" r="4"/><path d="M60 50h24M116 50h24" stroke-width="5"/><ellipse cx="100" cy="124" rx="12" ry="18" fill="#111"/>',
+confused:'<circle cx="75" cy="82" r="6"/><circle cx="125" cy="82" r="6"/><path d="M64 62h20M118 54l18 8" stroke-width="5"/><path d="M80 120q10-10 20 0t20 0" stroke-width="5" fill="none"/>',
+angry:'<circle cx="75" cy="86" r="6"/><circle cx="125" cy="86" r="6"/><path d="M62 66l24 12M138 66l-24 12" stroke-width="6"/><path d="M78 124q22-20 44 0" stroke-width="5" fill="none"/>',
+shout:'<circle cx="75" cy="80" r="6"/><circle cx="125" cy="80" r="6"/><path d="M62 60l22 6M138 60l-22 6" stroke-width="6"/><path d="M72 104q28 50 56 0z" fill="#111"/><path d="M82 106h36" stroke="#fff" stroke-width="5"/>'};
+function chr(id,color,extra){
+ let faces="";for(const k in EXPR)faces+=`<g class="f f-${k}" opacity="${k==="neutral"?1:0}" stroke="#111" fill="#111" stroke-linecap="round">${EXPR[k]}</g>`;
+ return `<div class="chr" id="${id}" style="${extra||""}"><svg width="200" height="340" viewBox="0 0 200 340">
+ <ellipse cx="100" cy="332" rx="62" ry="9" fill="rgba(0,0,0,.35)" class="cs"/>
+ <g class="legs" stroke="#111" stroke-width="12" stroke-linecap="round"><path class="lg-l" d="M82 250v62"/><path class="lg-r" d="M118 250v62"/></g>
+ <rect x="62" y="156" width="76" height="104" rx="30" fill="${color}" stroke="#111" stroke-width="8"/>
+ <g class="arm-l" style="transform-origin:66px 176px" stroke="#111" stroke-width="12" stroke-linecap="round"><path d="M66 176l-34 56"/></g>
+ <g class="arm-r" style="transform-origin:134px 176px" stroke="#111" stroke-width="12" stroke-linecap="round"><path d="M134 176l34 56"/></g>
+ <g class="head" style="transform-origin:100px 150px"><circle cx="100" cy="85" r="70" fill="#fdfbf5" stroke="#111" stroke-width="9"/>${faces}</g></svg></div>`}
+/* expression switch: t in seconds on root timeline */
+function ex(tl,id,name,t){const el=$(id);tl.set(el.querySelectorAll(".f"),{opacity:0},t).set(el.querySelector(".f-"+name),{opacity:1},t)}
+
+/* ---------- environments ---------- */
+function bedroom(p){add(p,`<div class="wall"></div><div class="floor"></div><div class="skirt"></div><div class="win"><div class="abs" style="left:40px;top:50px;width:8px;height:8px;background:#fff;border-radius:50%"></div><div class="abs" style="left:200px;top:120px;width:6px;height:6px;background:#fff;border-radius:50%"></div></div><div class="shelf"></div><div class="lamp"></div><div class="rug"></div><div class="bed"></div><div class="ctable"></div><div class="sh" style="left:140px;top:690px;width:520px;height:40px"></div><div class="vig"></div>`)}
+function stars(p,n,seed){const r=rng(seed);let h="";for(let i=0;i<n;i++){const s=1+Math.floor(r()*3);h+=`<div class="star" style="left:${r()*1920}px;top:${r()*1080}px;width:${s}px;height:${s}px;opacity:${.4+r()*.6}"></div>`}add(p,h)}
+function earth(p,id,x,y,s){add(p,`<div id="${id}" class="abs" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px"><div class="atmo" id="${id}a" style="inset:0"></div><div class="earthb" style="inset:0"></div><div class="land" style="left:${s*.18}px;top:${s*.22}px;width:${s*.3}px;height:${s*.26}px"></div><div class="land" style="left:${s*.55}px;top:${s*.5}px;width:${s*.28}px;height:${s*.3}px"></div></div>`)}
+
+add($("c1"),"");bedroom($("c1"));bedroom($("c2"));bedroom($("c7"));
+/* S1/S2/S7 props + characters */
+add($("c1"),`<div class="abs" id="cup1" style="left:430px;top:380px;width:60px;height:70px;background:#fff;border:6px solid #111;border-radius:6px 6px 18px 18px"></div><div class="abs" id="chair1" style="left:1050px;top:620px;width:150px;height:150px;background:#8e5a2b;border:6px solid #111;border-radius:12px"></div>`+chr("h1","#ffca28","left:760px;top:420px"));
+add($("c2"),`<div class="abs" id="pizza" style="left:1300px;top:600px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#e53935 20%,#ffb74d 21% 72%,#f0a030 73%);border:6px solid #111"></div><div class="abs" id="phone2" style="left:900px;top:560px;width:60px;height:110px;background:#222;border:5px solid #666;border-radius:12px"></div><div class="abs" id="food2" style="left:520px;top:600px;width:80px;height:80px;border-radius:50%;background:#7cb342;border:5px solid #111"></div><div class="abs" id="pil2" style="left:200px;top:440px;width:170px;height:70px;background:#f6f1e6;border:6px solid #111;border-radius:30px"></div>`+chr("h2","#ffca28","left:800px;top:400px"));
+add($("c7"),`<div class="abs" id="phone7" style="left:960px;top:90px;width:70px;height:120px;background:#222;border:5px solid #888;border-radius:14px"></div>`+chr("h7","#ffca28","left:700px;top:400px;transform:scale(1.5);transform-origin:bottom center")+`<div id="end" class="abs" style="inset:0;background:radial-gradient(circle,#10244b,#02040b);opacity:0;display:flex;align-items:center;justify-content:center"><div class="txt" style="position:static;font-size:96px;text-align:center">WHAT IF GRAVITY<br>DISAPPEARED?</div></div>`);
+/* S3 atmosphere */
+add($("c3"),`<div class="space"></div>`);stars($("c3"),90,7);earth($("c3"),"e3",610,250,700);
+(function(){let h="";for(let i=0;i<70;i++){h+=`<div class="dot a3" style="left:${900+R()*140-70}px;top:${250+R()*30}px;width:${4+R()*6}px;height:${4+R()*6}px;background:rgba(150,215,255,.9);box-shadow:0 0 12px #8fd5ff"></div>`}add($("c3"),h)})();
+add($("c3"),`<div class="panel" id="scr3" style="left:1450px;top:140px;width:380px;height:230px"><div class="txt warn" style="left:30px;top:50px;font-size:44px">⚠ AIR LOSS<br>98%…</div></div>`+chr("sc3","#e8edf5","left:1500px;top:660px;transform:scale(1.2);transform-origin:bottom center"));
+/* S4 ocean */
+add($("c4"),`<div class="sky"></div><div class="sun"></div><div class="sea" id="sea4"></div><div class="wave" style="top:540px"></div><div class="wave" style="top:575px;opacity:.6"></div>`);
+(function(){let h="";for(let i=0;i<26;i++){const s=26+R()*110;h+=`<div class="dot w4" style="left:${200+R()*1500}px;top:${620+R()*340}px;width:${s}px;height:${s}px;background:radial-gradient(circle at 35% 30%,#d8f6ff,#33a8e0 60%,#0a5fa0);border:3px solid rgba(255,255,255,.6)"></div>`}add($("c4"),h)})();
+add($("c4"),`<div class="dot" id="drop4" style="left:760px;top:600px;width:90px;height:90px;background:radial-gradient(circle at 35% 30%,#fff,#4bb6ee 60%,#0a5fa0);border:4px solid #fff"></div>`+chr("h4","#ffca28","left:520px;top:520px"));
+/* S5 lab */
+add($("c5"),`<div class="labwall"></div><div class="labfloor"></div><div class="panel" style="left:140px;top:140px;width:420px;height:260px"><div class="txt warn" style="left:26px;top:40px;font-size:40px">⚠ ORBIT<br>UNSTABLE</div></div><div class="panel" style="left:1380px;top:140px;width:400px;height:260px"></div><div class="abs" style="left:700px;top:660px;width:520px;height:40px;background:#334;border:6px solid #111;border-radius:50%;box-shadow:0 0 50px #6df"></div><div class="holo" id="holo" style="left:730px;top:230px;width:460px;height:460px"></div><div class="abs" id="ring5" style="left:690px;top:340px;width:540px;height:220px;border:4px solid #8fe;border-radius:50%;box-shadow:0 0 30px #8fe"></div><div class="txt warn" id="wtxt5" style="left:610px;top:90px;font-size:70px;opacity:0">GRAVITY: 0.00 g</div><div class="vig"></div>`+chr("sc5","#e8edf5","left:1150px;top:470px;transform:scale(1.3);transform-origin:bottom center"));
+/* S6 spaceship window */
+add($("c6"),`<div class="shipwall"></div><div class="portal"><div class="space" style="left:-30px;top:-30px;width:900px;height:640px"></div></div>`);stars($("c6").querySelector(".portal"),40,11);
+add($("c6").querySelector(".portal"),`<div class="abs" id="earth6" style="left:60px;top:240px;width:420px;height:420px"><div class="atmo" style="inset:0"></div><div class="earthb" style="inset:0"></div><div class="land" style="left:90px;top:100px;width:130px;height:110px"></div></div><div class="abs" id="moon6" style="left:420px;top:120px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#c9d1de 55%,#7b879c);box-shadow:0 0 50px #bcd"></div><div class="abs" id="sat6" style="left:330px;top:200px;width:70px;height:26px"><div class="abs" style="left:24px;top:2px;width:22px;height:22px;background:#bbb;border:3px solid #111"></div><div class="abs" style="left:0;top:7px;width:22px;height:12px;background:#3b7bd8;border:3px solid #111"></div><div class="abs" style="left:48px;top:7px;width:22px;height:12px;background:#3b7bd8;border:3px solid #111"></div></div>`);
+add($("c6"),`<div class="panel" style="left:60px;top:200px;width:360px;height:230px"><div class="txt warn" id="sig6" style="left:24px;top:60px;font-size:40px">SIGNAL LOST</div></div>`+chr("h6","#ffca28","left:1150px;top:560px;transform:scale(1.4);transform-origin:bottom center"));
+
+/* ---------- timeline ---------- */
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+const sub=(t,s)=>tl.set("#sub",{textContent:s,opacity:1},t);
+const shake=(el,t,d,a,seed)=>{const r=rng(seed);const n=Math.round(d*24);for(let i=0;i<n;i++)tl.set(el,{x:(r()-.5)*a,y:(r()-.5)*a,rotation:(r()-.5)*a*.08},t+i/24);tl.set(el,{x:0,y:0,rotation:0},t+d)};
+const flash=(t)=>tl.set("#flash",{opacity:.9},t).to("#flash",{opacity:0,duration:.25,ease:"none"},t+.03);
+const bob=(sel,t,d,y,rot)=>tl.to(sel,{y:y,rotation:rot,duration:d,yoyo:true,repeat:1,ease:"sine.inOut"},t);
+
+/* S1 hook 0-5 : medium -> push-in -> extreme close-up on face */
+sub(0,"What if Earth's gravity suddenly disappeared?");
+ex(tl,"h1","happy",0);
+tl.fromTo("#cup1",{y:-60,rotation:0},{y:240,rotation:25,duration:.8,ease:"power2.in"},.5);
+tl.fromTo("#c1",{scale:1},{scale:1.08,duration:2,ease:"sine.inOut"},0);
+tl.set("#cup1",{y:240},1.3).to("#cup1",{y:-80,x:80,rotation:200,duration:1.6,ease:"sine.out"},1.5);
+tl.to("#chair1",{y:-260,rotation:-40,duration:2,ease:"sine.out"},1.5);
+tl.to("#h1",{y:-120,rotation:-25,duration:1.6,ease:"sine.out"},1.6);
+ex(tl,"h1","confused",1.5);ex(tl,"h1","shocked",2.7);
+shake("#c1",1.4,.6,18,5);
+tl.to("#c1",{scale:2.6,x:-560,y:-380,duration:.9,ease:"expo.in",transformOrigin:"50% 50%"},3.9);   /* zoom-through into face */
+tl.to("#h1 .head",{scale:1.15,duration:.4,ease:"back.out(3)"},2.8);
+flash(4.85);sub(2.6,"…you wouldn't just float around like a superhero!");
+
+/* S2 5-13 : zero-g bedroom, spinning, pizza grab */
+sub(5,"Everything not attached to the ground would drift away…");
+ex(tl,"h2","shocked",5);ex(tl,"h2","angry",8);ex(tl,"h2","shout",9.5);ex(tl,"h2","happy",11.6);
+tl.fromTo("#c2",{scale:1.2,x:0},{scale:1,x:-60,duration:4,ease:"none"},5);
+tl.to("#h2",{y:-160,rotation:360,duration:3,ease:"sine.inOut"},5).to("#h2",{y:-60,rotation:540,duration:3,ease:"sine.inOut"},8);
+tl.to("#h2 .arm-l",{rotation:-70,duration:.4,yoyo:true,repeat:5},5.2).to("#h2 .arm-r",{rotation:70,duration:.4,yoyo:true,repeat:5},5.4);
+tl.to("#pizza",{x:-380,y:-300,rotation:300,duration:5,ease:"sine.inOut"},5).to("#phone2",{x:200,y:-380,rotation:-200,duration:5,ease:"sine.inOut"},5.3).to("#food2",{x:300,y:-340,rotation:150,duration:5,ease:"sine.inOut"},5.5).to("#pil2",{x:300,y:-420,rotation:60,duration:6,ease:"sine.inOut"},5.2);
+sub(7.2,"Your phone, your food, your furniture… even YOU!");
+tl.to("#pizza",{x:-330,y:-260,duration:1.2,ease:"sine.inOut"},10).to("#pizza",{x:-120,y:-120,duration:1,ease:"power2.in"},11.2);
+tl.to("#c2",{scale:1.35,duration:1.2,ease:"power2.in"},11.4);flash(12.9);
+
+/* S3 13-22 : pull outside Earth, atmosphere leaks, warning screen */
+sub(13,"But here's the real problem — Earth's atmosphere is held by gravity.");
+ex(tl,"sc3","confused",13);ex(tl,"sc3","shocked",17);ex(tl,"sc3","shout",19.5);
+tl.fromTo("#c3",{scale:2.4,x:-200,y:-120},{scale:1,x:0,y:0,duration:3,ease:"expo.out"},13);
+tl.to("#e3a",{scale:1.35,opacity:.35,duration:7,ease:"sine.in"},14);
+document.querySelectorAll(".a3").forEach((d,i)=>{const a=-Math.PI/2+(R()-.5)*1.6,dist=350+R()*550;tl.fromTo(d,{x:0,y:0,opacity:0},{x:Math.cos(a)*dist,y:Math.sin(a)*dist,opacity:1,duration:4+R()*3,ease:"power1.in"},14.2+i*.07)});
+tl.fromTo("#scr3",{scale:0,rotation:-8},{scale:1,rotation:0,duration:.4,ease:"back.out(2)"},17);
+tl.to("#scr3",{boxShadow:"0 0 70px #f33",duration:.3,yoyo:true,repeat:9},17.3);
+tl.to("#sc3 .arm-r",{rotation:-140,duration:.4},17.6).to("#sc3 .arm-r",{rotation:-125,duration:.2,yoyo:true,repeat:6},18);
+sub(16,"Without it, the air would gradually escape into space.");
+tl.to("#c3",{x:-70,scale:1.12,duration:4,ease:"sine.inOut"},18);
+
+/* S4 22-32 : oceans lift, character catches droplet */
+sub(22,"The oceans wouldn't stay in their familiar places either…");
+ex(tl,"h4","happy",22);ex(tl,"h4","confused",26);ex(tl,"h4","grin",29.5);
+tl.fromTo("#c4",{scale:1,y:0},{scale:1.15,y:-40,duration:10,ease:"none"},22);
+tl.to("#sea4",{y:90,duration:6,ease:"sine.in"},24);
+document.querySelectorAll(".w4").forEach((d,i)=>{tl.to(d,{y:-(500+R()*700),x:(R()-.5)*400,rotation:(R()-.5)*120,duration:4+R()*4,ease:"sine.in"},23.2+i*.12)});
+sub(26,"Water would no longer be held against the surface — and would begin dispersing.");
+tl.to("#drop4",{y:-260,x:140,duration:3,ease:"sine.out"},24).to("#h4",{y:-110,duration:1.2,ease:"sine.inOut"},27.2);
+tl.to("#h4 .arm-r",{rotation:-150,duration:.5},27).to("#drop4",{y:-420,x:220,duration:1.5,ease:"sine.in"},29.2);
+shake("#c4",27,.5,22,9);
+
+/* S5 32-44 : holo Earth, zoom in, warnings */
+sub(32,"Earth wouldn't instantly explode…");
+ex(tl,"sc5","neutral",32);ex(tl,"sc5","angry",38);ex(tl,"sc5","confused",41);
+tl.fromTo("#c5",{scale:1,x:0},{scale:1.1,x:-30,duration:5,ease:"sine.inOut"},32);
+tl.to("#holo",{rotation:360,duration:12,ease:"none"},32).to("#ring5",{rotation:20,duration:6,yoyo:true,repeat:1,ease:"sine.inOut"},32);
+tl.to("#sc5 .arm-l",{rotation:-110,duration:.5},34).to("#sc5 .arm-l",{rotation:-95,duration:.3,yoyo:true,repeat:5},34.6);
+sub(36,"…but the forces holding its structure together wouldn't work as they do today.");
+tl.to("#c5",{scale:3,x:-1000,y:-450,duration:3,ease:"power3.in"},38.5);
+tl.set("#wtxt5",{opacity:1},34).to("#wtxt5",{opacity:.2,duration:.3,yoyo:true,repeat:11},34);
+tl.to("#c5",{scale:1,x:0,y:0,duration:.01},41.6).fromTo("#c5",{scale:1.8},{scale:1.2,duration:2.4,ease:"sine.out"},41.6);
+tl.to("#holo",{boxShadow:"0 0 90px #f55, inset 0 0 60px #f55",duration:.4,yoyo:true,repeat:5},41.6);
+
+/* S6 44-54 : Moon drifts, satellite loses orbit, helpless pilot */
+sub(44,"And remember — the Moon, satellites, and Earth's path around the Sun depend on gravity too!");
+ex(tl,"h6","neutral",44);ex(tl,"h6","shocked",46);ex(tl,"h6","shout",51);
+tl.fromTo("#c6",{scale:1.5,x:-300},{scale:1,x:0,duration:4,ease:"expo.out"},44);
+tl.to("#moon6",{x:380,y:-170,scale:.45,duration:8,ease:"power1.in"},45);
+tl.to("#sat6",{x:-80,y:260,rotation:200,duration:3,ease:"sine.in"},47).to("#sat6",{x:520,y:-220,rotation:600,duration:4,ease:"power2.in"},50);
+tl.to("#sig6",{opacity:.1,duration:.25,yoyo:true,repeat:11},47);
+tl.to("#h6 .arm-l",{rotation:-60,duration:.5,yoyo:true,repeat:5},49);
+shake("#c6",50,.7,16,3);tl.to("#c6",{scale:1.3,duration:3,ease:"sine.in"},51);flash(53.9);
+
+/* S7 54-60 : normal gravity, phone falls, end screen */
+sub(54,"So next time you drop your phone, be thankful gravity is still doing its job!");
+ex(tl,"h7","happy",54);ex(tl,"h7","grin",56.4);
+tl.fromTo("#c7",{scale:1.2},{scale:1,duration:2,ease:"power2.out"},54);
+tl.fromTo("#phone7",{y:0,rotation:0},{y:610,rotation:12,duration:.75,ease:"power2.in"},55.3).to("#phone7",{y:560,rotation:8,duration:.15,ease:"power2.out"},56.05).to("#phone7",{y:612,rotation:10,duration:.15,ease:"power2.in"},56.2);
+tl.to("#c7",{x:6,y:6,duration:.05,yoyo:true,repeat:3},56.05);
+tl.to("#h7",{y:-14,duration:.3,yoyo:true,repeat:5,ease:"sine.inOut"},56.5);
+tl.set("#sub",{opacity:0},58).to("#end",{opacity:1,duration:.6},58).fromTo("#end .txt",{scale:.7},{scale:1,duration:.8,ease:"back.out(2)"},58);
+
+window.__timelines["main"]=tl;
+</script></body></html>
